@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 set -e
 
+mkdir out
+
 APK_EXTRACT_DIR=/tmp/hachimi-apk-extract
 TMP_BASE_APK=./out/hachimi-base.apk
 TMP_CONFIG_APK=./out/hachimi-config.apk
