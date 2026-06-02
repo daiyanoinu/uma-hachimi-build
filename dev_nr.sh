@@ -41,12 +41,6 @@ if [ ! -f "$1" ]; then
     exit 1
 fi
 
-if [ -z "$APKSIGNER" ]; then
-    echo "APKSIGNER must be set"
-    exit 1
-fi
-
-
 echo "-- Extracting config APK"
 rm -rf "$APK_EXTRACT_DIR"
 unzip "$2" -d "$APK_EXTRACT_DIR"
