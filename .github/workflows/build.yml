@@ -1,0 +1,54 @@
+name: Build and Sign APK
+
+# 1. 手动触发配置
+on:
+  workflow_dispatch:
+    inputs:
+      base_apk_url:
+        description: '请输入 Base APK 的下载链接'
+        required: true
+        type: string
+      config_apk_url:
+        description: '请输入 Config APK 的下载链接'
+        required: true
+        type: string
+
+jobs:
+  process-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+    # 2. 拉取仓库代码
+    - name: Checkout Code
+      uses: actions/checkout@v4
+
+    # 3. 设置 Java 环境（因为签名工具通常需要 Java）
+    - name: Setup Java
+      uses: actions/setup-java@v4
+      with:
+        distribution: 'zulu'
+        java-version: '17'
+
+    # 4. 运行你的 Shell 脚本，并将输入的 URL 转换为脚本变量
+    - name: Run Processing Script
+      env:
+        # 将 GitHub Actions 的输入变量“传染”为系统的环境变量，供 .sh 脚本读取
+        BASE_APK_URL: ${{ github.event.inputs.base_apk_url }}
+        CONFIG_APK_URL: ${{ github.event.inputs.config_apk_url }}
+        
+        # 注入你设置的签名机密信息（通过 Secrets 传递）
+        KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+        KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+        KS_ALIAS: ${{ secrets.KS_ALIAS }}
+        KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+      run: |
+        chmod +x ./signer.sh ./build.sh ./dev_nr.sh
+        ./build.sh
+
+    # 5. 上传 ./signed 文件夹里的所有文件到 GitHub Artifacts
+    - name: Upload Signed APKs
+      uses: actions/upload-artifact@v4
+      with:
+        name: signed-apks
+        path: ./signed/
+        if-no-files-found: error # 如果文件夹是空的，直接报错，方便排查
