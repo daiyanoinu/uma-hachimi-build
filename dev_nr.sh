@@ -5,9 +5,12 @@ mkdir out
 
 PROJECT_ROOT=$(pwd)
 
+APK_OUT="$PROJECT_ROOT/out"
+SIGNED_OUT="$PROJECT_ROOT/signed"
+
 APK_EXTRACT_DIR=/tmp/hachimi-apk-extract
-TMP_BASE_APK="$PROJECT_ROOT/out/hachimi-base.apk"
-TMP_CONFIG_APK="$PROJECT_ROOT/out/hachimi-config.apk"
+TMP_BASE_APK="$APK_OUT/hachimi-base.apk"
+TMP_CONFIG_APK="$PAPK_OUT/out/hachimi-config.apk"
 APK_ARM64_LIB_DIR="$APK_EXTRACT_DIR/lib/arm64-v8a"
 APK_ARM_LIB_DIR="$APK_EXTRACT_DIR/lib/armeabi-v7a"
 APK_X86_LIB_DIR="$APK_EXTRACT_DIR/lib/x86"
@@ -89,6 +92,4 @@ popd
 echo "-- Signing APKs (you'll be asked for a password twice)"
 echo "(Password is securep@ssw0rd816-n if you're using UmaPatcher's keystore)"
 cp "$1" "$TMP_BASE_APK"
-./signer.sh
-./signer.sh
-
+./signer.sh APK_OUT
