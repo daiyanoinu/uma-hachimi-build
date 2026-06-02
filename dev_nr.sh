@@ -2,6 +2,7 @@
 set -e
 
 mkdir out
+mkdir signed
 
 PROJECT_ROOT=$(pwd)
 
