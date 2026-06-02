@@ -3,9 +3,11 @@ set -e
 
 mkdir out
 
+PROJECT_ROOT=$(pwd)
+
 APK_EXTRACT_DIR=/tmp/hachimi-apk-extract
-TMP_BASE_APK=./out/hachimi-base.apk
-TMP_CONFIG_APK=./out/hachimi-config.apk
+TMP_BASE_APK="$PROJECT_ROOT/out/hachimi-base.apk"
+TMP_CONFIG_APK="$PROJECT_ROOT/out/hachimi-config.apk"
 APK_ARM64_LIB_DIR="$APK_EXTRACT_DIR/lib/arm64-v8a"
 APK_ARM_LIB_DIR="$APK_EXTRACT_DIR/lib/armeabi-v7a"
 APK_X86_LIB_DIR="$APK_EXTRACT_DIR/lib/x86"
