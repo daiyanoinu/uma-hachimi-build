@@ -11,7 +11,7 @@ SIGNED_OUT="$PROJECT_ROOT/signed"
 
 APK_EXTRACT_DIR=/tmp/hachimi-apk-extract
 TMP_BASE_APK="$APK_OUT/hachimi-base.apk"
-TMP_CONFIG_APK="$PAPK_OUT/out/hachimi-config.apk"
+TMP_CONFIG_APK="$APK_OUT/out/hachimi-config.apk"
 APK_ARM64_LIB_DIR="$APK_EXTRACT_DIR/lib/arm64-v8a"
 APK_ARM_LIB_DIR="$APK_EXTRACT_DIR/lib/armeabi-v7a"
 APK_X86_LIB_DIR="$APK_EXTRACT_DIR/lib/x86"
