@@ -12,4 +12,4 @@ fi
 java -jar "$APKSIGNER" --ksAlias "$KS_ALIAS" \
     --ks ./keystore.jks --ksKeyPass "$KEY_PASSWORD" \
     --ksPass "$KEYSTORE_PASSWORD" -a "$1" --out "$2" \
-    --overwrite
+    --allowResign
