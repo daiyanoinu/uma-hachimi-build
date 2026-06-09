@@ -5,7 +5,7 @@ CONFIG_APK=./config_arm64.apk
 
 HACHIMI_URL=https://github.com/kairusds/Hachimi-Edge/releases/latest/download/libmain-arm64-v8a.so
 
-URA_URL=https://github.com/daiyanoinu/Hachimi-URA-Plugin/releases/latest/download/hachimi_ura_plugin.so
+URA_URL=https://github.com/daiyanoinu/Hachimi-URA-Plugin/releases/latest/download/libhachimi_ura_plugin.so
 
 export HACHIMI_SO=./hachimi.so
 
