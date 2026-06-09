@@ -12,6 +12,11 @@ on:
         description: 'Config APK link'
         required: true
         type: string
+      add_ura:
+        description: 'add ura plugin'
+        required: false
+        default: false
+        type: boolean
 
 jobs:
   process-apk:
@@ -36,6 +41,8 @@ jobs:
         KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
         KS_ALIAS: ${{ secrets.KS_ALIAS }}
         KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+
+        ADD_URA: ${{github.event.inputs.add_ura}}
       run: |
         chmod +x ./signer.sh ./build.sh ./dev_nr.sh
         ./build.sh

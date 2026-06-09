@@ -79,6 +79,10 @@ if [ ! -f "$APK_LIB_DIR/libmain_orig.so" ]; then
     cp "$APK_LIB_DIR/libmain.so" "$APK_LIB_DIR/libmain_orig.so"
 fi
 
+if [ ! -f "plugins" ]; then
+    cp ./plugins/*.so "$APK_LIB_DIR"
+fi
+
 # echo "-- Copying Hachimi"
 # cp "$BUILD_DIR/$BUILD_TYPE/libhachimi.so" "$APK_LIB_DIR/libmain.so"
 
