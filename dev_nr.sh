@@ -80,7 +80,7 @@ if [ ! -f "$APK_LIB_DIR/libmain_orig.so" ]; then
 fi
 
 if [ -d "plugins" ]; then
-    cp ./plugins/*.so "$APK_LIB_DIR" 2>/dev/null
+    find ./plugins -maxdepth 1 -name "*.so" -exec cp {} "$APK_LIB_DIR" \;
 fi
 
 # echo "-- Copying Hachimi"
