@@ -96,5 +96,6 @@ popd
 
 echo "-- Signing APKs (you'll be asked for a password twice)"
 echo "(Password is securep@ssw0rd816-n if you're using UmaPatcher's keystore)"
-cp "$1" "$TMP_BASE_APK"
+# cp "$1" "$TMP_BASE_APK"
+./set_resizeableActivity.sh "$1" "$TMP_BASE_APK"
 ./signer.sh "$APK_OUT" "$SIGNED_OUT"
