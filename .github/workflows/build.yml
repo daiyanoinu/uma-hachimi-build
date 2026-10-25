@@ -44,7 +44,7 @@ jobs:
 
         ADD_URA: ${{github.event.inputs.add_ura}}
       run: |
-        chmod +x ./signer.sh ./build.sh ./dev_nr.sh
+        chmod +x ./signer.sh ./build.sh ./dev_nr.sh ./set_resizeableActivity.sh
         ./build.sh
 
     - name: Upload Signed APKs
