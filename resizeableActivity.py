@@ -13,7 +13,7 @@ android_ns = '{http://schemas.android.com/apk/res/android}'
 # 1. 修改 <application> 标签，全局启用小窗支持
 app = root.find('application')
 if app is not None:
-    app.set(android_ns + 'resizeableActivity', 'true')
+    app.set('android:resizeableActivity', 'true')
     print("[Python] 已为 <application> 添加/修改 resizeableActivity=true")
 
 # 2. 遍历所有 <activity> 标签，确保每个 Activity 都支持小窗
