@@ -19,7 +19,7 @@ if app is not None:
 # 2. 遍历所有 <activity> 标签，确保每个 Activity 都支持小窗
 activity_count = 0
 for activity in root.iter('activity'):
-    activity.set(android_ns + 'resizeableActivity', 'true')
+    activity.set('android:resizeableActivity', 'true')
     activity_count += 1
 
 print(f"[Python] 已为 {activity_count} 个 Activity 强制启用 resizeableActivity=true")
